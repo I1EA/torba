@@ -1,0 +1,5 @@
+color_name,hex_code,organic_matter_percent,recommendation
+Dark brown,#4A3728,2.5,"Good – maintain with compost and crop rotation"
+Brown,#8B7355,1.5,"Moderate – add organic matter (compost, manure)"
+Light brown,#C4A882,0.5,"Low – add compost, manure, cover crops"
+Sandy yellow,#D4C4A8,0.0,"Very low – add manure, cover crops, reduce tillage"
