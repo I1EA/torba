@@ -3,7 +3,7 @@ import pandas as pd
 import sqlite3
 from difflib import get_close_matches
 
-# Simple fallback functions if h_p_translator is not available
+# if h_p_translator is not available
 def translate_h(codes):
     """Simple translation for H-codes."""
     if not codes or codes == 'nan':
@@ -16,14 +16,13 @@ def translate_p(codes):
         return codes
     return codes
 
-# Try to import the real library if available
 try:
     from h_p_translator import translate_h as _translate_h
     from h_p_translator import translate_p as _translate_p
     translate_h = _translate_h
     translate_p = _translate_p
 except ImportError:
-    pass  # Keep using the fallback
+    pass  
 
 st.set_page_config(
     page_title="Torba",
@@ -31,13 +30,12 @@ st.set_page_config(
     layout="centered"
 )
 
-# --- Language Selection ---
+
 language = st.sidebar.selectbox(
     "Language / اللغة / Langue",
     ["English", "العربية", "Français"]
 )
 
-# Language mappings
 lang_text = {
     "English": {
         "title": "Torba",
@@ -169,12 +167,12 @@ def display_pesticide_data(data, name, text, suffix):
         
         st.subheader(f"{name.title()}")
         
-        # Brand names
+        
         brand_names = data.get('brand_names')
         if brand_names and brand_names != 'nan':
             st.write(f"**{text['brand_names']}:** {brand_names}")
         
-        # Common names
+       
         common_names = data.get('common_names')
         if common_names and common_names != 'nan':
             st.write(f"**{text['common_name']}:** {common_names}")
@@ -189,7 +187,7 @@ def display_pesticide_data(data, name, text, suffix):
         else:
             st.info(f"{text['risk']}: {risk}")
         
-        # Effects - use translated if available
+        
         effects_key = 'effects' + suffix
         effects = data.get(effects_key) or data.get('effects')
         st.write(f"**{text['effects']}:** {effects}")
@@ -197,13 +195,13 @@ def display_pesticide_data(data, name, text, suffix):
         if data.get('banned_in_ma') == "YES":
             st.error(text['banned'])
         
-        # Alternative - use translated if available
+        
         alternative_key = 'alternative' + suffix
         alternative = data.get(alternative_key) or data.get('alternative')
         if alternative and alternative != 'nan':
             st.success(f"**{text['alternative']}:** {alternative}")
         
-        # Safety tip - use translated if available
+        
         safety_key = 'safety_tip' + suffix
         safety_tip = data.get(safety_key) or data.get('safety_tip')
         if safety_tip and safety_tip != 'nan':
@@ -225,7 +223,7 @@ def display_pesticide_data(data, name, text, suffix):
                 if p.strip():
                     st.write(f"- {p.strip()}.")
         
-        # Use cases - use translated if available
+        # Use cases
         use_cases_key = 'use_cases' + suffix
         use_cases = data.get(use_cases_key) or data.get('use_cases')
         if use_cases and use_cases != 'nan':
