@@ -1,0 +1,43 @@
+name: Update ONSSA index
+
+# Optional monthly refresh of data/onssa_index.csv from the official index.
+# The ONSSA site often refuses runners outside Morocco, and a failed run is expected then.
+on:
+  schedule:
+    - cron: "15 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Download the ONSSA index
+        run: python scripts/update_onssa.py
+      - name: Open a pull request if the index changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "Update the offline ONSSA pesticide index"
+          title: "Update the offline ONSSA pesticide index"
+          body: |
+            Monthly refresh of `data/onssa_index.csv` from the official ONSSA index.
+
+            https://eservice.onssa.gov.ma/IndPesticide.aspx
+
+            Only an official homologation certificate is authoritative. This file is an offline copy.
+          branch: onssa-index-update
+          add-paths: |
+            data/onssa_index.csv
+          delete-branch: true
